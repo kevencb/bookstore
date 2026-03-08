@@ -1,0 +1,160 @@
+<div class="admin-page">
+
+  <div class="admin-header">
+    <h1 class="admin-header__title">Panel de Administración</h1>
+    <button type="button" class="btn-primary" (click)="openCreateForm()">
+      + Nuevo libro
+    </button>
+  </div>
+
+  <!-- Mensajes de estado globales -->
+  @if (successMsg()) {
+  <div class="alert alert--success">{{ successMsg() }}</div>
+  }
+  @if (error() && !showForm()) {
+  <div class="alert alert--error">{{ error() }}</div>
+  }
+
+  <!-- Formulario de creación / edición -->
+  @if (showForm()) {
+  <div class="admin-form-panel">
+    <h2 class="admin-form-panel__title">
+      {{ editingId() ? 'Editar libro' : 'Nuevo libro' }}
+    </h2>
+
+    <form class="admin-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="admin-form__grid">
+
+        <div class="form-group">
+          <label class="form-label">Título *</label>
+          <input class="form-input" type="text" formControlName="title"
+            [class.form-input--error]="titleCtrl.invalid && titleCtrl.touched" />
+          @if (titleCtrl.invalid && titleCtrl.touched) {
+          <span class="form-error">Requerido</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Autor *</label>
+          <input class="form-input" type="text" formControlName="author"
+            [class.form-input--error]="authorCtrl.invalid && authorCtrl.touched" />
+          @if (authorCtrl.invalid && authorCtrl.touched) {
+          <span class="form-error">Requerido</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Género *</label>
+          <select class="form-input form-select" formControlName="genre"
+            [class.form-input--error]="genreCtrl.invalid && genreCtrl.touched">
+            <option value="">Seleccionar...</option>
+            @for (g of genres; track g) {
+            <option [value]="g">{{ g }}</option>
+            }
+          </select>
+          @if (genreCtrl.invalid && genreCtrl.touched) {
+          <span class="form-error">Requerido</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Fecha de publicación</label>
+          <input class="form-input" type="date" formControlName="publicationDate" />
+        </div>
+
+        <div class="form-group form-group--full">
+          <label class="form-label">URL de portada</label>
+          <div class="cover-input-row">
+            <!-- type="text" en lugar de "url" para evitar validación estricta del navegador -->
+            <input class="form-input" type="text" formControlName="cover"
+              placeholder="https://ejemplo.com/portada.jpg" />
+            <!-- Preview en tiempo real: aparece al escribir la URL -->
+            @if (coverPreviewUrl) {
+            <div class="cover-preview">
+              <img class="cover-preview__img" [src]="coverPreviewUrl" alt="Vista previa de portada"
+                title="Vista previa de portada" (error)="onImageError($event)" />
+            </div>
+            }
+          </div>
+        </div>
+
+        <div class="form-group form-group--full">
+          <label class="form-label">Descripción</label>
+          <textarea class="form-input form-textarea" formControlName="description" rows="4"
+            placeholder="Sinopsis del libro..."></textarea>
+        </div>
+
+        <div class="form-group form-group--checkbox">
+          <label class="form-label form-label--checkbox">
+            <input type="checkbox" formControlName="recommended" />
+            Marcar como recomendado
+          </label>
+        </div>
+
+      </div>
+
+      @if (error()) {
+      <div class="alert alert--error">{{ error() }}</div>
+      }
+
+      <div class="admin-form__actions">
+        <button type="button" class="btn-secondary" (click)="cancelForm()">Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="saving()">
+          {{ saving() ? 'Guardando...' : (editingId() ? 'Actualizar' : 'Crear libro') }}
+        </button>
+      </div>
+    </form>
+  </div>
+  }
+
+  <!-- Tabla de libros -->
+  @if (loading()) {
+  <div class="admin-state">
+    <span class="admin-state__spinner"></span>
+    <p>Cargando libros...</p>
+  </div>
+  } @else if (books().length === 0) {
+  <div class="admin-state">
+    <p>No hay libros en la base de datos aún.</p>
+  </div>
+  } @else {
+  <div class="admin-table-wrapper">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Portada</th>
+          <th>Título</th>
+          <th>Autor</th>
+          <th>Género</th>
+          <th>Rec.</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (book of books(); track book._id) {
+        <tr>
+          <td class="admin-table__cover" data-label="Portada">
+            <img class="admin-table__thumb" [src]="book.cover || 'https://placehold.co/40x60/2a2a4a/555?text=?'"
+              [alt]="book.title" [title]="book.title" (error)="onImageError($event)" />
+          </td>
+          <td class="admin-table__title" data-label="Título">{{ book.title }}</td>
+          <td data-label="Autor">{{ book.author }}</td>
+          <td data-label="Género"><span class="admin-table__genre">{{ book.genre }}</span></td>
+          <td data-label="Rec.">{{ book.recommended ? '⭐' : '—' }}</td>
+          <td class="admin-table__actions" data-label="Acciones">
+            <button type="button" class="btn-edit" (click)="openEditForm(book)">
+              Editar
+            </button>
+            <button type="button" class="btn-delete" (click)="deleteBook(book)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="admin-count">{{ books().length }} libro(s) en total</p>
+  }
+
+</div>

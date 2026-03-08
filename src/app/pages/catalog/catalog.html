@@ -1,0 +1,88 @@
+<div class="catalog-page">
+
+  <section class="catalog-hero">
+    <h1 class="catalog-hero__title">Catálogo de Libros</h1>
+    <p class="catalog-hero__subtitle">Descubre tu próxima gran lectura</p>
+  </section>
+
+  <div class="catalog-filters">
+    <input class="catalog-filters__search" type="text" placeholder="Buscar por título o autor..." [value]="search()"
+      (input)="onSearch($any($event.target).value)" />
+
+    <select id="genre-select" class="catalog-filters__select" title="Filtrar por género" [value]="selectedGenre()"
+      (change)="onGenreChange($any($event.target).value)">
+      <option value="">Todos los géneros</option>
+      @for (genre of genres; track genre) {
+      <option [value]="genre">{{ genre }}</option>
+      }
+    </select>
+
+    @if (search() || selectedGenre()) {
+    <button type="button" class="catalog-filters__clear" (click)="clearFilters()">
+      Limpiar filtros
+    </button>
+    }
+  </div>
+
+  @if (loading()) {
+  <div class="catalog-state">
+    <span class="catalog-state__spinner"></span>
+    <p>Cargando libros...</p>
+  </div>
+  } @else if (error()) {
+  <div class="catalog-state catalog-state--error">
+    <p>{{ error() }}</p>
+  </div>
+  } @else if (filteredBooks().length === 0) {
+  <div class="catalog-state">
+    <p>No se encontraron libros con esos filtros.</p>
+  </div>
+  } @else {
+
+  <div class="catalog-grid">
+    @for (book of pagedBooks(); track book._id) {
+    <app-book-card [book]="book" />
+    }
+  </div>
+
+  <!-- Fila inferior: contador + paginación -->
+  <div class="catalog-footer">
+    <p class="catalog-count">
+      {{ filteredBooks().length }} libro(s) —
+      página {{ currentPage() }} de {{ totalPages() }}
+    </p>
+
+    @if (totalPages() > 1) {
+    <nav class="pagination" aria-label="Paginación">
+
+      <!-- Botón anterior -->
+      <button type="button" class="pagination__btn pagination__btn--arrow" [disabled]="currentPage() === 1"
+        (click)="goToPage(currentPage() - 1)" aria-label="Página anterior">
+        ‹
+      </button>
+
+      <!-- Números de página (pageRange devuelve null para los "...") -->
+      @for (page of pageRange(); track $index) {
+      @if (page === null) {
+      <span class="pagination__ellipsis">…</span>
+      } @else {
+      <button type="button" class="pagination__btn" [class.pagination__btn--active]="page === currentPage()"
+        (click)="goToPage(page)" [attr.aria-current]="page === currentPage() ? 'page' : null">
+        {{ page }}
+      </button>
+      }
+      }
+
+      <!-- Botón siguiente -->
+      <button type="button" class="pagination__btn pagination__btn--arrow" [disabled]="currentPage() === totalPages()"
+        (click)="goToPage(currentPage() + 1)" aria-label="Página siguiente">
+        ›
+      </button>
+
+    </nav>
+    }
+  </div>
+
+  }
+
+</div>

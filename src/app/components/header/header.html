@@ -1,0 +1,116 @@
+<header class="header">
+  <div class="header__container">
+
+    <a class="header__logo" routerLink="/books" (click)="closeMenu()">
+      <span class="header__logo-icon">📚</span>
+      <span class="header__logo-text">BookStore</span>
+    </a>
+
+    <!-- Nav desktop -->
+    <nav class="header__nav">
+      <ul class="header__nav-list">
+        <li>
+          <a class="header__nav-link" routerLink="/books" routerLinkActive="header__nav-link--active">
+            Catálogo
+          </a>
+        </li>
+        <li>
+          @if (isLoggedIn()) {
+            <a class="header__nav-link" routerLink="/wishlist" routerLinkActive="header__nav-link--active">
+              Mi Lista
+              @if (wishlistCount() > 0) {
+                <span class="header__badge">{{ wishlistCount() }}</span>
+              }
+            </a>
+          }
+        </li>
+        <li>
+          @if (isAdmin()) {
+            <a class="header__nav-link header__nav-link--admin" routerLink="/admin" routerLinkActive="header__nav-link--active">
+              Admin
+            </a>
+          }
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Acciones desktop -->
+    <div class="header__actions">
+      @if (isLoggedIn()) {
+        <span class="header__user">{{ user()?.name }}</span>
+        <button type="button" class="header__btn header__btn--outline" (click)="logout()">
+          Salir
+        </button>
+      } @else {
+        <a class="header__btn header__btn--outline" routerLink="/login">Ingresar</a>
+        <a class="header__btn header__btn--primary" routerLink="/register">Registro</a>
+      }
+    </div>
+
+    <!-- Botón hamburguesa (solo mobile) -->
+    <button
+      type="button"
+      class="header__hamburger"
+      [class.header__hamburger--open]="menuOpen()"
+      (click)="toggleMenu()"
+      aria-label="Abrir menú"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</header>
+
+<!-- Overlay oscuro al abrir el menú -->
+@if (menuOpen()) {
+  <div class="mobile-overlay" (click)="closeMenu()"></div>
+}
+
+<!-- Drawer móvil -->
+<div class="mobile-menu" [class.mobile-menu--open]="menuOpen()">
+
+  <div class="mobile-menu__header">
+    <span class="mobile-menu__title">📚 BookStore</span>
+    <button type="button" class="mobile-menu__close" (click)="closeMenu()" aria-label="Cerrar menú">✕</button>
+  </div>
+
+  @if (isLoggedIn()) {
+    <div class="mobile-menu__user">
+      <span class="mobile-menu__user-icon">👤</span>
+      <span>{{ user()?.name }}</span>
+    </div>
+  }
+
+  <nav class="mobile-menu__nav">
+    <a class="mobile-menu__link" routerLink="/books" routerLinkActive="mobile-menu__link--active" (click)="closeMenu()">
+      Catálogo
+    </a>
+    @if (isLoggedIn()) {
+      <a class="mobile-menu__link" routerLink="/wishlist" routerLinkActive="mobile-menu__link--active" (click)="closeMenu()">
+        Mi Lista
+        @if (wishlistCount() > 0) {
+          <span class="mobile-menu__badge">{{ wishlistCount() }}</span>
+        }
+      </a>
+    }
+    @if (isAdmin()) {
+      <a class="mobile-menu__link mobile-menu__link--admin" routerLink="/admin" routerLinkActive="mobile-menu__link--active" (click)="closeMenu()">
+        Admin
+      </a>
+    }
+  </nav>
+
+  <div class="mobile-menu__footer">
+    @if (isLoggedIn()) {
+      <button type="button" class="mobile-menu__logout" (click)="logout()">
+        Cerrar sesión
+      </button>
+    } @else {
+      <a class="mobile-menu__btn mobile-menu__btn--outline" routerLink="/login" (click)="closeMenu()">Ingresar</a>
+      <a class="mobile-menu__btn mobile-menu__btn--primary" routerLink="/register" (click)="closeMenu()">Registro</a>
+    }
+  </div>
+
+</div>

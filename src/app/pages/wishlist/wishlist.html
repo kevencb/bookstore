@@ -1,0 +1,41 @@
+<div class="wishlist-page">
+  <div class="wishlist-header">
+    <h1 class="wishlist-header__title">Mi Lista de Deseos</h1>
+    @if (user()) {
+    <p class="wishlist-header__user">de {{ user()!.name }}</p>
+    }
+  </div>
+
+  @if (books().length === 0) {
+  <div class="wishlist-empty">
+    <span class="wishlist-empty__icon">📭</span>
+    <h2>Tu lista está vacía</h2>
+    <p>Explora el catálogo y agrega libros que quieras leer.</p>
+    <a class="wishlist-empty__btn" routerLink="/books">Ver catálogo</a>
+  </div>
+  } @else {
+  <div class="wishlist-actions">
+    <p class="wishlist-actions__count">{{ books().length }} libro(s)</p>
+    <button type="button" class="wishlist-actions__clear" (click)="clearAll()">
+      Vaciar lista
+    </button>
+  </div>
+
+  <ul class="wishlist-list">
+    @for (book of books(); track book._id) {
+    <li class="wishlist-item">
+      <img class="wishlist-item__cover" [src]="book.cover || fallbackImage" [alt]="book.title"
+        (error)="onImageError($event)" />
+      <div class="wishlist-item__info">
+        <a class="wishlist-item__title" [routerLink]="['/books', book._id]">{{ book.title }}</a>
+        <p class="wishlist-item__author">{{ book.author }}</p>
+        <span class="wishlist-item__genre">{{ book.genre }}</span>
+      </div>
+      <button type="button" class="wishlist-item__remove" (click)="remove(book)" title="Eliminar de la lista">
+        ✕
+      </button>
+    </li>
+    }
+  </ul>
+  }
+</div>

@@ -1,0 +1,58 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-card__header">
+      <span class="auth-card__icon">📚</span>
+      <h1 class="auth-card__title">Iniciar Sesión</h1>
+      <p class="auth-card__subtitle">Bienvenido de vuelta</p>
+    </div>
+
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input
+          id="email"
+          class="form-input"
+          type="email"
+          formControlName="email"
+          placeholder="tu@email.com"
+          [class.form-input--error]="emailCtrl.invalid && emailCtrl.touched"
+        />
+        @if (emailCtrl.invalid && emailCtrl.touched) {
+          <span class="form-error">
+            @if (emailCtrl.hasError('required')) { El email es requerido }
+            @else { Ingresa un email válido }
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Contraseña</label>
+        <input
+          id="password"
+          class="form-input"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          [class.form-input--error]="passwordCtrl.invalid && passwordCtrl.touched"
+        />
+        @if (passwordCtrl.invalid && passwordCtrl.touched) {
+          <span class="form-error">Mínimo 6 caracteres</span>
+        }
+      </div>
+
+      @if (error()) {
+        <div class="form-alert">{{ error() }}</div>
+      }
+
+      <button type="submit" class="btn-primary" [disabled]="loading()">
+        {{ loading() ? 'Cargando...' : 'Ingresar' }}
+      </button>
+
+    </form>
+
+    <p class="auth-card__footer">
+      ¿No tienes cuenta? <a routerLink="/register">Regístrate aquí</a>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<article class="book-card">
+  <div class="book-card__cover">
+    <img
+      class="book-card__img"
+      [src]="book.cover || fallbackImage"
+      [alt]="book.title"
+      (error)="onImageError($event)"
+      loading="lazy"
+    />
+    @if (book.recommended) {
+      <span class="book-card__badge">Recomendado</span>
+    }
+  </div>
+
+  <div class="book-card__body">
+    <span class="book-card__genre">{{ book.genre }}</span>
+    <h3 class="book-card__title">{{ book.title }}</h3>
+    <p class="book-card__author">{{ book.author }}</p>
+  </div>
+
+  <div class="book-card__footer">
+    <a class="book-card__btn" [routerLink]="['/books', book._id]">Ver más</a>
+  </div>
+</article>

@@ -1,0 +1,401 @@
+.admin-page {
+  width: 90%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+
+  &__title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+  }
+}
+
+// ── Formulario ──────────────────────────────────────────
+.admin-form-panel {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 12px;
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+
+  &__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 1.5rem;
+  }
+}
+
+.admin-form {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 1.25rem;
+
+    @media (max-width: 600px) { grid-template-columns: 1fr; }
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  &--full { grid-column: 1 / -1; }
+
+  &--checkbox { justify-content: flex-end; grid-column: 1 / -1; }
+}
+
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &--checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    color: #ccc;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.875rem;
+
+    input[type="checkbox"] { width: 16px; height: 16px; accent-color: #e94560; cursor: pointer; }
+  }
+}
+
+.form-input {
+  background: #16213e;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+
+  &::placeholder { color: #444; }
+  &:focus { border-color: #e94560; }
+  &--error { border-color: #e94560 !important; }
+}
+
+.form-select {
+  cursor: pointer;
+  option { background: #16213e; }
+}
+
+.form-textarea { resize: vertical; min-height: 90px; }
+
+// Fila input + preview de portada
+.cover-input-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+
+  .form-input { flex: 1; }
+}
+
+// Preview en tiempo real dentro del formulario
+.cover-preview {
+  flex-shrink: 0;
+
+  &__img {
+    width: 70px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #2a2a4a;
+    display: block;
+    background: #16213e;
+  }
+}
+
+.form-error {
+  font-size: 0.75rem;
+  color: #e94560;
+}
+
+// ── Tabla ───────────────────────────────────────────────
+.admin-table-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #2a2a4a;
+
+  @media (max-width: 640px) {
+    border: none;
+    border-radius: 0;
+    overflow-x: visible;
+  }
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+
+  th, td {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid #2a2a4a;
+    vertical-align: middle;
+  }
+
+  &__cover {
+    width: 60px;
+    padding: 0.4rem 0.75rem;
+  }
+
+  &__thumb {
+    width: 40px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    margin: 0 auto;
+    background: #16213e;
+  }
+
+  th {
+    background: #16213e;
+    color: #888;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  tbody tr {
+    transition: background 0.15s;
+    &:hover { background: rgba(255,255,255,0.02); }
+  }
+
+  td { color: #ccc; }
+
+  &__title { color: #fff; font-weight: 500; }
+
+  &__genre {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #e94560;
+    font-weight: 600;
+  }
+
+  &__actions {
+    white-space: nowrap;
+    gap: 10px;
+
+    .btn-edit,
+    .btn-delete { vertical-align: middle; }
+  }
+
+  // ── Cards en mobile ──────────────────────────────────
+  @media (max-width: 640px) {
+    display: block;
+
+    thead { display: none; }
+
+    tbody {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      padding: 0.875rem;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.4rem 0.875rem;
+      background: #16213e;
+      border: 1px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 0.875rem;
+    }
+
+    td:not(.admin-table__actions) {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      border-bottom: none;
+      padding: 0;
+      color: #ccc;
+
+      &::before {
+        content: attr(data-label);
+        font-size: 0.65rem;
+        font-weight: 600;
+        color: #555;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.2rem;
+      }
+    }
+
+    // Portada ocupa todas las filas a la izquierda
+    &__cover {
+      grid-row: 1 / 5;
+      grid-column: 1;
+      align-items: center;
+      justify-content: flex-start;
+
+      &::before { display: none; }
+    }
+
+    &__thumb {
+      width: 56px;
+      height: 80px;
+      margin: 0;
+    }
+
+    // Acciones en fila completa al fondo
+    &__actions {
+      display: flex;
+      flex-direction: row;
+      grid-column: 1 / -1;
+      gap: 0.5rem;
+      padding-top: 0.625rem;
+      margin-top: 0.25rem;
+      border-top: 1px solid #2a2a4a;
+      border-bottom: none;
+      padding-bottom: 0;
+
+      &::before { display: none; }
+
+      .btn-edit,
+      .btn-delete {
+        flex: 1;
+        height: 50px;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+.admin-count {
+  text-align: right;
+  color: #555;
+  font-size: 0.8rem;
+  margin-top: 0.75rem;
+}
+
+// ── Botones ─────────────────────────────────────────────
+.btn-primary {
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.85; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid #444;
+  color: #aaa;
+  border-radius: 8px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  &:hover { border-color: #888; color: #fff; }
+}
+
+.btn-edit {
+  background: transparent;
+  border: 1px solid #2a4a7a;
+  color: #6aabff;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  &:hover { background: rgba(106,171,255,0.1); }
+}
+
+.btn-delete {
+  background: transparent;
+  border: 1px solid #4a2a2a;
+  color: #e94560;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  &:hover { background: rgba(233,69,96,0.1); }
+}
+
+// ── Alertas ─────────────────────────────────────────────
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+
+  &--success {
+    background: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    color: #4ade80;
+  }
+
+  &--error {
+    background: rgba(233, 69, 96, 0.1);
+    border: 1px solid rgba(233, 69, 96, 0.3);
+    color: #e94560;
+  }
+}
+
+// ── Estado de carga ──────────────────────────────────────
+.admin-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  gap: 1rem;
+  color: #888;
+
+  &__spinner {
+    display: block;
+    width: 36px;
+    height: 36px;
+    border: 3px solid #2a2a4a;
+    border-top-color: #e94560;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

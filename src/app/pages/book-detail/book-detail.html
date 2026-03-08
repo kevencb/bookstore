@@ -1,0 +1,68 @@
+<div class="detail-page">
+
+  @if (loading()) {
+    <div class="detail-state">
+      <span class="detail-state__spinner"></span>
+      <p>Cargando libro...</p>
+    </div>
+  } @else if (error()) {
+    <div class="detail-state detail-state--error">
+      <p>{{ error() }}</p>
+      <a routerLink="/books" class="detail-back">← Volver al catálogo</a>
+    </div>
+  } @else if (book()) {
+    <a routerLink="/books" class="detail-back">← Volver al catálogo</a>
+
+    <div class="detail-content">
+      <div class="detail-cover">
+        <img
+          class="detail-cover__img"
+          [src]="book()!.cover || fallbackImage"
+          [alt]="book()!.title"
+          (error)="onImageError($event)"
+        />
+      </div>
+
+      <div class="detail-info">
+        <span class="detail-genre">{{ book()!.genre }}</span>
+
+        <h1 class="detail-title">{{ book()!.title }}</h1>
+        <p class="detail-author">por <strong>{{ book()!.author }}</strong></p>
+
+        @if (book()!.publicationDate) {
+          <p class="detail-year">Publicado en {{ formatDate(book()!.publicationDate) }}</p>
+        }
+
+        @if (book()!.recommended) {
+          <span class="detail-recommended">⭐ Libro recomendado</span>
+        }
+
+        @if (book()!.description) {
+          <div class="detail-description">
+            <h2>Descripción</h2>
+            <p>{{ book()!.description }}</p>
+          </div>
+        }
+
+        <div class="detail-actions">
+          @if (addedToWishlist()) {
+            <button type="button" class="btn-wishlist btn-wishlist--added" disabled>
+              ✓ En tu lista
+            </button>
+          } @else {
+            <button type="button" class="btn-wishlist" (click)="addToWishlist()">
+              ♥ Lo quiero
+            </button>
+          }
+        </div>
+
+        @if (!auth.isLoggedIn()) {
+          <p class="detail-hint">
+            <a routerLink="/login">Inicia sesión</a> para agregar a tu lista de deseos
+          </p>
+        }
+      </div>
+    </div>
+  }
+
+</div>

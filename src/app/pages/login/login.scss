@@ -1,0 +1,3 @@
+// @use importa el partial _auth.scss que contiene todos los estilos compartidos.
+// La ruta es relativa desde este archivo hasta src/styles/_auth.scss
+@use '../../../styles/auth' as *;

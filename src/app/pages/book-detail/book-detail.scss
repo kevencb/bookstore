@@ -1,0 +1,159 @@
+.detail-page {
+  width: 90%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.detail-back {
+  display: inline-block;
+  color: #888;
+  text-decoration: none;
+  font-size: 0.875rem;
+  margin-bottom: 2rem;
+  transition: color 0.2s;
+  &:hover { color: #e94560; }
+}
+
+.detail-content {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 3rem;
+  align-items: start;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.detail-cover {
+  &__img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    display: block;
+  }
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.detail-genre {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #e94560;
+  font-weight: 600;
+}
+
+.detail-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.detail-author {
+  color: #aaa;
+  margin: 0;
+  font-size: 1rem;
+  strong { color: #ddd; }
+}
+
+.detail-year {
+  color: #666;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.detail-recommended {
+  display: inline-block;
+  background: rgba(240, 165, 0, 0.15);
+  border: 1px solid rgba(240, 165, 0, 0.3);
+  color: #f0a500;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.detail-description {
+  margin-top: 0.5rem;
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ccc;
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    color: #aaa;
+    line-height: 1.7;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.detail-actions {
+  margin-top: 1rem;
+}
+
+.btn-wishlist {
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover:not(:disabled) { opacity: 0.85; }
+
+  &--added {
+    background: #2a2a4a;
+    color: #888;
+    cursor: default;
+  }
+}
+
+.detail-hint {
+  font-size: 0.8rem;
+  color: #666;
+  margin: 0.25rem 0 0;
+
+  a { color: #e94560; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+
+.detail-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 1rem;
+  color: #888;
+
+  &--error { color: #e94560; }
+
+  &__spinner {
+    display: block;
+    width: 40px;
+    height: 40px;
+    border: 3px solid #2a2a4a;
+    border-top-color: #e94560;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
